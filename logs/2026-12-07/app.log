@@ -1,0 +1,13 @@
+[E 261207 10:28:35 smartWebSocketV2:303] Error occurred during WebSocket connection: module 'websocket' has no attribute 'WebSocketApp'
+[I 261207 10:28:45 smartConnect:124] in pool
+[E 261207 10:28:46 smartWebSocketV2:303] Error occurred during WebSocket connection: module 'websocket' has no attribute 'WebSocketApp'
+[I 261207 10:29:06 smartConnect:124] in pool
+[E 261207 10:29:07 smartWebSocketV2:303] Error occurred during WebSocket connection: module 'websocket' has no attribute 'WebSocketApp'
+[I 261207 10:29:47 smartConnect:124] in pool
+[E 261207 10:29:49 smartWebSocketV2:303] Error occurred during WebSocket connection: module 'websocket' has no attribute 'WebSocketApp'
+[I 261207 10:31:09 smartConnect:124] in pool
+[E 261207 10:31:10 smartWebSocketV2:303] Error occurred during WebSocket connection: module 'websocket' has no attribute 'WebSocketApp'
+[I 261207 10:33:50 smartConnect:124] in pool
+[E 261207 10:33:51 smartWebSocketV2:303] Error occurred during WebSocket connection: module 'websocket' has no attribute 'WebSocketApp'
+[I 261207 10:38:52 smartConnect:124] in pool
+[E 261207 10:38:53 smartWebSocketV2:303] Error occurred during WebSocket connection: module 'websocket' has no attribute 'WebSocketApp'
