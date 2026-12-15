@@ -3,3 +3,12 @@
 /env
 /venv
 __pycache__
+.env.*
+!.env.example
+producer.env
+.venv-local/
+.pytest_cache/
+logs/
+*.avro
+*.parquet
+*.jsonl
