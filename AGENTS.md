@@ -24,8 +24,19 @@ symbols, subscribes in QUOTE mode, selects callback fields into JSON, and sends
 through a bounded queue and background Event Hubs sender. Ten stocks are configured
 by default. Local settings come from Producer/.env; process variables win.
 
-Planned, not implemented: Capture/Avro ingestion, ADLS storage, Databricks jobs,
-silver tables, gold SQL, and end-to-end validation. See docs/PROJECT_REVIEW.md.
+User-reported progress (2026-12-17): events are arriving in Event Hubs and the
+storage container named `capture` is collecting Avro files. This cloud status
+has not been independently inspected by the agent. Storage account, exact path,
+access configuration, and actual file schema remain to be confirmed.
+
+Next: Databricks ingestion of captured Avro into raw bronze, then silver and
+SQL gold. Databricks code and end-to-end validation remain unimplemented in this
+repository. See docs/PROJECT_REVIEW.md.
+
+Local tests: use `.venv-local/Scripts/python.exe -m pytest -q` and install test
+dependencies from `requirements-test.txt`. The original `.venv` points to a
+missing Python installation; `.venv-local` uses Python 3.13.9. This test environment
+does not establish compatibility with the producer container or Databricks runtime.
 
 ### Mandatory working safeguards
 - Keep bronze raw: preserve the received Event Hubs body and transport metadata.

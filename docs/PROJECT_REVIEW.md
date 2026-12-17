@@ -1,6 +1,13 @@
 ﻿# Project review — 2026-12-15
 
 ## Scope
+
+Update (2026-12-17): the user confirms events are arriving in Event Hubs and the
+`capture` container is collecting Avro files. This supersedes earlier planned-only
+cloud status below. The agent has not inspected the resources/files. Databricks
+is next. Pytest 9.2.0 is installed in `.venv-local` with Python 3.13.9: five
+synthetic tests passed; `pip check` found no broken requirements. See `TESTING.md`.
+The following review records the original 2026-12-15 findings.
 Reviewed application source, Docker/configuration files, dependency pins,
 instructions, and repository inventory. Secret files and log contents were not
 read. No downstream pipeline or pre-existing tests were found. This is a local
