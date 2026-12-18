@@ -11,7 +11,7 @@ design, implementation, testing, operations, and AI collaboration procedures.
 2. Keep bronze raw. Never commit producer.env credentials or real Market data.
 
 3. Don't provision Azure resources or change billing. The relevant tests and say what wasn't verified.
-## Persistent project memory — reviewed 2026-12-15
+## Persistent project memory — updated 2026-12-18
 
 Goal: a reliable Indian stock streaming project for roughly 7–10 stocks:
 Angel One SmartAPI WebSocket ? Azure Event Hubs ? ADLS Gen2 ? Databricks
@@ -29,9 +29,17 @@ storage container named `capture` is collecting Avro files. This cloud status
 has not been independently inspected by the agent. Storage account, exact path,
 access configuration, and actual file schema remain to be confirmed.
 
-Next: Databricks ingestion of captured Avro into raw bronze, then silver and
-SQL gold. Databricks code and end-to-end validation remain unimplemented in this
-repository. See docs/PROJECT_REVIEW.md.
+User-reported progress (2026-12-18): the Databricks connection is established,
+and Databricks is successfully reading all currently available capture files.
+This is user-confirmed cloud progress; the agent has not independently verified
+file coverage, schema, read configuration, or output tables.
+
+Next planned work (2026-12-19): implement Auto Loader for existing capture files
+and newly arriving files. Auto Loader is planned, not yet reported as implemented.
+Preserve raw bronze and define durable checkpoints, schema handling, and restart/
+replay validation before moving on to silver transformations and SQL gold.
+Databricks notebook/code synchronization into this repository and end-to-end
+validation remain to be confirmed. See docs/PROJECT_REVIEW.md for the earlier review.
 
 Local tests: use `.venv-local/Scripts/python.exe -m pytest -q` and install test
 dependencies from `requirements-test.txt`. The original `.venv` points to a
