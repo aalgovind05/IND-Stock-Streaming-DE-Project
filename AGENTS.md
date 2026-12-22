@@ -11,7 +11,7 @@ design, implementation, testing, operations, and AI collaboration procedures.
 2. Keep bronze raw. Never commit producer.env credentials or real Market data.
 
 3. Don't provision Azure resources or change billing. The relevant tests and say what wasn't verified.
-## Persistent project memory — updated 2026-12-18
+## Persistent project memory — updated 2026-12-22
 
 Goal: a reliable Indian stock streaming project for roughly 7–10 stocks:
 Angel One SmartAPI WebSocket ? Azure Event Hubs ? ADLS Gen2 ? Databricks
@@ -34,12 +34,25 @@ and Databricks is successfully reading all currently available capture files.
 This is user-confirmed cloud progress; the agent has not independently verified
 file coverage, schema, read configuration, or output tables.
 
-Next planned work (2026-12-19): implement Auto Loader for existing capture files
-and newly arriving files. Auto Loader is planned, not yet reported as implemented.
-Preserve raw bronze and define durable checkpoints, schema handling, and restart/
-replay validation before moving on to silver transformations and SQL gold.
-Databricks notebook/code synchronization into this repository and end-to-end
-validation remain to be confirmed. See docs/PROJECT_REVIEW.md for the earlier review.
+User-reported completion (2026-12-22): the project is complete. The user plans to
+merge `dev` into `main` to combine Databricks notebooks with the producer under
+`Pipeline/`. This update does not authorize a merge, deployment, or push, and the
+agent has not performed those actions.
+
+Repository evidence (2026-12-22): locally cached `origin/dev` at `986620e` contains
+`Pipeline/bronze/01_bronze_ingest.ipynb`,
+`Pipeline/silver/02_silver_transform.ipynb`, and
+`Pipeline/gold/03_gold_aggregates.ipynb`. Bronze includes Auto Loader and schema/
+checkpoint settings; silver includes checkpointing, deduplication and MERGE code;
+gold includes table creation code. These notebook JSON files were inspected
+without executing cells; no stored cell outputs were found. Cached references
+were not refreshed from GitHub. This is not independent cloud validation or proof
+of complete correctness. Verify final notebook paths after the planned merge.
+
+For future debugging, use [docs/OPERATIONS.md](docs/OPERATIONS.md) for stage triage,
+safe recovery, configuration inventory and merge handoff. Record actual non-secret
+table/path/job identifiers and successful run evidence after merge. See
+docs/PROJECT_REVIEW.md for historical findings; current status is recorded here.
 
 Local tests: use `.venv-local/Scripts/python.exe -m pytest -q` and install test
 dependencies from `requirements-test.txt`. The original `.venv` points to a
@@ -73,7 +86,9 @@ does not establish compatibility with the producer container or Databricks runti
   of eight physical hub partitions. Capture Avro would wrap the JSON event body;
   the producer does not currently emit Avro records.
 
-### Known gaps
+### Earlier reliability findings to revalidate
+Project completion does not prove these earlier findings are resolved. Revalidate
+against the merged implementation before closing them.
 Queue overflow/exhausted sends discard events; there is no durable recovery.
 Partial-send retries can duplicate events. Sender failure is not propagated to
 main. Market hours lack holidays. Reconnect watchdogs can outlive sessions. The
