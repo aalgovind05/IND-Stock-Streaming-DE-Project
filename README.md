@@ -181,6 +181,7 @@ The pipeline is safe to run repeatedly: Auto Loader tracks processed files in it
 1. Start the producer during NSE market hours:
 
    ```bash
+   cd Producer
    docker build -t ind-stock-producer .
    docker run --env-file .env ind-stock-producer
    ```
@@ -192,19 +193,28 @@ The pipeline is safe to run repeatedly: Auto Loader tracks processed files in it
 
 ## Repository structure
 
-<!-- Check this tree against the repository before publishing and adjust names or paths. -->
-
 ```text
 IND-Stock-Streaming-DE-Project/
-├── README.md
-├── 01_bronze_ingest         Auto Loader to the bronze Delta table
-├── 02_silver_transform      Parse, type, deduplicate, company lookup, quality gate
-├── 03_gold_aggregates       Candles, daily summary, pipeline health, quality gate
-├── producer/                Python producer and Dockerfile
-├── orchestration/           Azure Data Factory pipeline definition (JSON)
-└── docs/
-    └── images/              Architecture diagram and animated walkthrough
+|-- README.md
+|-- AGENTS.md
+|-- skills.md
+|-- requirements-test.txt
+|-- Producer/                  Python producer, Dockerfile and dependencies
+|-- Pipeline/
+|   |-- bronze/01_bronze_ingest.ipynb
+|   |-- silver/02_silver_transform.ipynb
+|   |-- gold/03_gold_aggregates.ipynb
+|-- tests/                     Synthetic producer tests
+|-- docs/
+    |-- OPERATIONS.md          Debugging and recovery guide
+    |-- TESTING.md             Local test instructions
+    |-- PROJECT_REVIEW.md      Historical review
+    |-- images/
+        |-- architecture.png
+        |-- ind_stock_pipeline_flow.gif
 ```
+
+The tree reflects the current main branch, including the merged Databricks notebooks. Azure Data Factory orchestration is configured in Azure; its pipeline JSON is not included in this repository.
 
 ## Known limitations
 
