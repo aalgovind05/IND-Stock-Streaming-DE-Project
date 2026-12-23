@@ -12,3 +12,4 @@ logs/
 *.avro
 *.parquet
 *.jsonl
+.vscode/
