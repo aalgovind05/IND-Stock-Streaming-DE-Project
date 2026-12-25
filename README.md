@@ -32,7 +32,7 @@ The project ingests live trade ticks for ten NSE stocks and turns them into tabl
 | Stocks | AXISBANK, HDFCBANK, ICICIBANK, INFY, ITC, KOTAKBANK, LT, RELIANCE, SBIN, TCS |
 | Market segment | NSE equities (exchange type 1) |
 | Capture days | 17, 18 and 21 December 2026 |
-| Bronze volume | 148,066 ticks |
+| Bronze volume | 3,34,943 ticks |
 | Compute | Databricks serverless |
 | Catalog | Unity Catalog, catalog `ind_stock` |
 
